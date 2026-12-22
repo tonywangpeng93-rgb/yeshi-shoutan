@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夜市收摊</title>
+<meta name="claude:search" content="夜市收摊：泰国夜市题材的收纳消除小游戏原型，三个相同的货品放进同一个摊位就卖出。含 30 关、每日一摊、道具、模拟激励视频和试玩数据面板。深青色夜晚、红白条纹雨棚。类似货架整理、三消、goods sort 类休闲益智游戏。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{color-scheme:dark;--night:#0d3a40;--deep:#082a30;--red:#f4523f;--cream:#fff0cc;--sun:#ffd447;--ink:#33201a;--pale:#d9efe6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--cream);font:16px/1.5 "PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+h1,h2,.big{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;line-height:1.1;margin:0}
+p{margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--red);color:#fff;border-radius:14px;padding:11px 20px;font-weight:700;box-shadow:0 4px 0 #a92c20}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a92c20}
+.btn.y{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #b98d12}
+.btn.g{background:#17565d;box-shadow:0 4px 0 #06262b}
+svg{display:block}
+.view{position:fixed;inset:0;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#home{background:var(--deep)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#home .top{position:relative;text-align:center;padding:7vh 16px 0}
+#home h1{font-size:clamp(52px,16vw,84px);color:var(--cream)}
+#home .top p{margin-top:8px;font-size:17px}
+#home nav{position:relative;margin:auto auto 0;width:min(420px,100%);padding:0 20px 26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#home nav .btn{padding:12px 8px}
+#home nav .btn:first-child{grid-column:1/-1;font-size:21px;padding:15px}
+</style>
+<main id="home" class="view">
+<svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#082a30"/><stop offset="1" stop-color="#1d7a78"/></linearGradient>
+<pattern id="aw" width="40" height="40" patternUnits="userSpaceOnUse"><path fill="#fff0cc" d="M0 0h40v40H0z"/><path fill="#f4523f" d="M0 0h20v40H0z"/></pattern></defs>
+<path fill="url(#sky)" d="M-400 0h1200v800H-400z"/>
+<circle cx="318" cy="262" r="46" fill="#ffe9a8"/><circle cx="302" cy="254" r="8" fill="#f3d583"/><circle cx="330" cy="280" r="11" fill="#f3d583"/>
+<path fill="#176066" d="M-400 520V430h60l20-40 20 40h80l14-60 10-44 10 44 14 60h70l16-50 16 50h54l12-72 8-56 8 56 12 72h40l18-44 18 44h70l14-80 8-50 8 50 14 80h60l20-50 20 50h400v120z"/>
+<path fill="none" stroke="#fff0cc" stroke-width="2" d="M-120 300Q0 372 120 318T400 330T640 300"/>
+<g id="bulbs"></g>
+<path fill="#0a3036" d="M-400 636h1200v170H-400z"/><path fill="#0f454b" d="M-400 636h1200v12H-400z"/>
+<path fill="#176066" d="M-400 519h1200v125H-400z"/><path fill="#0a3036" d="M-400 546h1200v110H-400z"/><g transform="translate(0 -92)"><path fill="#5a2f22" d="M36 470h10v176H36zM216 470h10v176h-10z"/><path fill="#ffdf9a" d="M46 478h170v82H46z"/><path fill="#c9803f" d="M30 560h202v86H30z"/><path fill="#a9642c" d="M30 560h202v12H30z"/>
+<path fill="url(#aw)" d="M40 432h182l22 48H18z"/><path fill="url(#aw)" d="M18 480h226v6a10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-26 0z"/>
+<g id="wares"></g>
+<svg x="222" y="508" width="170" height="170" viewBox="0 0 48 48"><use href="#k10"/></svg></g>
+</svg>
+<div class="top"><h1>夜市收摊</h1><p>三个一样放一摊，卖光就收工</p></div>
+<nav>
+<button class="btn" id="goPlay">开始</button>
+<button class="btn y" id="goDaily">每日一摊</button>
+<button class="btn g" id="goLevels">选关</button>
+<button class="btn g" id="goHow">怎么玩</button>
+<button class="btn g" id="goData">试玩数据</button>
+</nav>
+</main>
+
+<style>
+#game{background:linear-gradient(#0a3238,#14565c)}
+#bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 12px;width:min(560px,100%);margin:0 auto}
+#bar button{background:#17565d;border-radius:12px;padding:0 14px}
+#bar .mid{text-align:center;line-height:1.2}
+#name{font-size:14px}
+#clock{font-size:30px;color:var(--sun);font-variant-numeric:tabular-nums}
+#clock.low{color:#ff9a8a}
+#left{font-size:14px;text-align:right}
+#track{height:6px;background:#06262b;width:min(536px,calc(100% - 24px));margin:0 auto;border-radius:3px;overflow:hidden}
+#fill{height:100%;background:var(--sun);width:100%;transform-origin:left}
+#board{flex:1;min-height:0;width:min(560px,100%);margin:0 auto;padding:10px 12px 4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,142px);align-content:center;gap:9px 10px;touch-action:none}
+.stall{position:relative;display:flex;flex-direction:column;border-radius:6px 6px 10px 10px;background:#fbd98f;box-shadow:0 4px 0 #8a4a22}
+.stall::before{content:"";flex:none;height:17%;min-height:11px;margin:0 -3px;border-radius:7px 7px 9px 9px;background:repeating-linear-gradient(90deg,var(--c,#f4523f) 0 14px,#fff0cc 14px 28px);box-shadow:0 3px 0 #0002}
+.stall.x{--c:#1f9d8f}
+.stall.can{box-shadow:0 4px 0 #8a4a22,0 0 0 3px var(--sun)}
+.stall.hint{animation:pulse .7s infinite alternate}
+@keyframes pulse{to{box-shadow:0 4px 0 #8a4a22,0 0 0 6px var(--sun)}}
+.back{position:absolute;inset:16% 0 32%;display:grid;grid-template-columns:repeat(3,1fr);padding:0 5px;opacity:.42;filter:brightness(.28) saturate(.4);pointer-events:none}
+.back svg,.slot svg{width:100%;height:100%}
+.back svg{transform:scale(.82)}
+.front{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12% 4px 2px;border-bottom:8px solid #c9803f;border-radius:0 0 10px 10px}
+.slot{min-height:0;height:100%;touch-action:none;overflow:visible}
+.slot svg{pointer-events:none;filter:drop-shadow(0 2px 0 #0003)}
+.slot.sel svg{transform:translateY(-12%) scale(1.14);filter:drop-shadow(0 0 0 #fff) drop-shadow(0 6px 3px #0005)}
+.slot.hot svg{animation:bob .5s infinite alternate}
+@keyframes bob{to{transform:translateY(-14%) scale(1.1)}}
+.slot.drop svg{animation:drop .16s ease-out}
+@keyframes drop{from{transform:translateY(-22%) scale(1.15)}}
+.stall.sold::after{content:"卖出";position:absolute;inset:24% 0 0;display:grid;place-items:center;font:400 28px "ZCOOL KuaiLe",sans-serif;color:#b3261a;animation:sold .6s forwards;pointer-events:none}
+@keyframes sold{from{transform:scale(.4)}40%{transform:scale(1.15);opacity:1}to{transform:translateY(-14px);opacity:0}}
+.n{position:absolute;right:4px;bottom:-5px;font-size:13px;line-height:1;padding:2px 6px;border-radius:7px;background:#5a2f22;color:#fff0cc;pointer-events:none}
+#ghost{position:fixed;width:64px;height:64px;margin:-46px 0 0 -32px;pointer-events:none;z-index:5;filter:drop-shadow(0 8px 4px #0006)}
+#tools{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(560px,100%);margin:0 auto;padding:10px 12px 14px}
+#tools button{background:#17565d;border-radius:14px;padding:8px 4px;font-weight:700;box-shadow:0 4px 0 #06262b;line-height:1.25}
+#tools small{display:block;font-weight:400;font-size:13px;color:var(--pale)}
+#tools button:disabled{opacity:.45}
+@media(max-height:560px){#board{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section id="game" class="view" hidden aria-label="游戏">
+<div id="bar"><button id="quit">暂停</button><div class="mid"><div id="name"></div><div id="clock" class="big"></div></div><div id="left"></div></div>
+<div id="track"><div id="fill"></div></div>
+<div id="board"></div>
+<div id="tools">
+<button id="tHint">提示<small>看广告</small></button>
+<button id="tStall">加空摊<small>看广告</small></button>
+<button id="tTime">加 30 秒<small>看广告</small></button>
+</div>
+</section>
+
+<style>
+#dlg{position:fixed;inset:0;background:#04191dcc;display:grid;place-items:center;padding:16px;z-index:10}
+#card{width:min(420px,100%);max-height:92vh;overflow:auto;background:var(--cream);color:var(--ink);border-radius:20px;padding:24px 20px 20px;border-top:16px solid var(--red)}
+#card h2{font-size:34px;margin-bottom:8px}
+#card .row{display:grid;gap:12px;margin-top:18px}
+#card .btn.g{color:#fff}
+#card .two{grid-template-columns:1fr 1fr}
+.coin{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.grid button{background:#fbd98f;border-radius:10px;font-weight:700;line-height:1.1}
+.grid button.ok{background:#1f9d8f;color:#fff}
+.grid button:disabled{opacity:.4}
+.grid small{display:block;font-size:13px;font-weight:400}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:14px 0}
+dt,dd{margin:0}dd{font-weight:700;text-align:right}
+.note{font-size:14px;color:#6b4a3c;margin-top:8px}
+#ecpm{width:80px;font:inherit;font-size:16px;padding:8px;border:2px solid #c9803f;border-radius:8px;background:#fff;color:var(--ink)}
+#ad{position:fixed;inset:0;background:#123;z-index:20;display:grid;place-items:center;text-align:center;padding:24px;color:#fff}
+#ad svg{width:min(46vw,190px);margin:0 auto 14px}
+#ad .count{font-size:56px;color:var(--sun)}
+#toast{pointer-events:none;position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:9px 16px;border-radius:12px;z-index:30;width:max-content;max-width:88vw;text-align:center}
+</style>
+<div id="dlg" hidden><div id="card" role="dialog" aria-modal="true"></div></div>
+<div id="ad" hidden role="dialog" aria-modal="true" aria-label="模拟广告"></div>
+<div id="toast" hidden role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="art"></defs></svg>
+
+<script src="core.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+// ---------- 货品美术 ----------
+const ART = [
+['芒果','<path fill="#ffb21f" d="M8 30C6 16 20 5 32 9c10 4 11 18 3 26S10 42 8 30z"/><path fill="#f47c20" d="M8 30c2 12 19 13 27 5 5-5 7-12 5-18-3 12-18 20-32 13z"/><path fill="#ffe08a" d="M17 17c4-5 9-6 12-5-5 2-8 5-11 9z"/><path fill="#7a4a1e" d="M31 5h3v6h-3z"/><path fill="#2f9e44" d="M34 7c4-5 9-4 11-2-3 4-7 5-11 2z"/>'],
+['西瓜','<path fill="#2b8a3e" d="M3 17h42a21 21 0 0 1-42 0z"/><path fill="#e6f7c1" d="M6 17h36a18 18 0 0 1-36 0z"/><path fill="#f03e3e" d="M9 17h30a15 15 0 0 1-30 0z"/><path fill="#33201a" d="M17 21h2v4h-2zM29 21h2v4h-2zM23 25h2v4h-2z"/>'],
+['椰子','<circle cx="24" cy="28" r="17" fill="#5c940d"/><path fill="#74b816" d="M9 22a17 17 0 0 1 30 0 24 24 0 0 0-30 0z"/><ellipse cx="24" cy="15" rx="11" ry="5" fill="#fff"/><ellipse cx="24" cy="15.500" rx="8" ry="3" fill="#cfeef2"/><path fill="none" stroke="#f4523f" stroke-width="3" d="M26 16l5-13h6"/>'],
+['菠萝','<path fill="#2f9e44" d="M24 17L12 6l8 2 4-7 4 7 8-2z"/><ellipse cx="24" cy="31" rx="13" ry="15" fill="#fab005"/><path fill="none" stroke="#d9730d" stroke-width="2" d="M13 25l18 19M12 33l10 12M20 17l16 18M35 25L17 44M36 33L26 45M28 17L12 34"/>'],
+['火龙果','<path fill="#69b41e" d="M24 1l5 11h-9zM4 14l12 3-6 7zM44 14l-12 3 6 7zM3 32l10-3 1 7zM45 32l-10-3-1 7z"/><ellipse cx="24" cy="27" rx="15" ry="18" fill="#e64980"/><ellipse cx="24" cy="28" rx="10.500" ry="13" fill="#fff"/><path fill="#33201a" d="M20 20h2v2h-2zM27 19h2v2h-2zM23 25h2v2h-2zM18 28h2v2h-2zM28 28h2v2h-2zM22 33h2v2h-2zM27 35h2v2h-2z"/>'],
+['山竹','<circle cx="24" cy="28" r="17" fill="#5f2347"/><path fill="#7d3560" d="M10 22a17 17 0 0 1 14-11v8a12 12 0 0 0-14 3z"/><path fill="#8fbf3a" d="M24 14c-6-6-13-3-14 0 5 5 10 4 14 1 4 3 9 4 14-1-1-3-8-6-14 0z"/><path fill="#5a7d1c" d="M22 5h4v9h-4z"/><path fill="#fff" d="M15 30a9 8 0 0 1 18 0 9 8 0 0 1-18 0z"/><path stroke="#d9c6d3" stroke-width="1.500" d="M24 22v16M16 27l16 6M32 27l-16 6"/>'],
+['香蕉','<path fill="#ffd43b" d="M10 6c0 18 10 30 33 29 1 4-1 6-4 7C17 46 2 28 6 7z"/><path fill="#f2b705" d="M6 7C2 28 17 46 39 42c2-1 4-2 4-4C21 42 7 28 8 6z"/><path fill="#6b4a1e" d="M5 3h6v5H5zM41 35h4v5h-4z"/>'],
+['沙爹串','<path stroke="#d8b27a" stroke-width="2.500" d="M13 2v44M24 2v44M35 2v44"/><g fill="#b5541c"><rect x="7" y="6" width="12" height="9" rx="4"/><rect x="7" y="16" width="12" height="9" rx="4"/><rect x="7" y="26" width="12" height="9" rx="4"/><rect x="18" y="8" width="12" height="9" rx="4"/><rect x="18" y="18" width="12" height="9" rx="4"/><rect x="18" y="28" width="12" height="9" rx="4"/><rect x="29" y="6" width="12" height="9" rx="4"/><rect x="29" y="16" width="12" height="9" rx="4"/><rect x="29" y="26" width="12" height="9" rx="4"/></g><path stroke="#f0a04b" stroke-width="2" stroke-linecap="round" d="M10 9h5M10 19h5M10 29h5M21 11h5M21 21h5M21 31h5M32 9h5M32 19h5M32 29h5"/>'],
+['泰奶','<path fill="none" stroke="#1f9d8f" stroke-width="3" d="M27 14l3-12h6"/><path fill="#ff8c2b" d="M11 16h26l-4 30H15z"/><path fill="#ffc48a" d="M11 16h26l-1 7H12z"/><path fill="#fff" d="M9 11h30v6H9z"/><g fill="#ffb066"><rect x="17" y="25" width="6" height="6" rx="1"/><rect x="25" y="29" width="6" height="6" rx="1"/></g>'],
+['嘟嘟车','<path fill="#ffd447" d="M8 8h28l4 5H6z"/><path fill="#8bd3d6" d="M10 13h26l5 12H10z"/><path stroke="#33201a" stroke-width="2" d="M11 13v12M25 13v12M36 13l5 12"/><path fill="#1c6fd1" d="M5 24h37l3 6v8H5z"/><path fill="#f4523f" d="M5 30h40v3H5z"/><circle cx="43" cy="28" r="2.500" fill="#fff3b0"/><circle cx="14" cy="39" r="6" fill="#33201a"/><circle cx="37" cy="39" r="6" fill="#33201a"/><circle cx="14" cy="39" r="2.500" fill="#ddd"/><circle cx="37" cy="39" r="2.500" fill="#ddd"/>'],
+['小象','<ellipse cx="28" cy="27" rx="16" ry="12" fill="#7f9fb0"/><path fill="#7f9fb0" d="M17 34h7v11h-7zM33 34h7v11h-7z"/><circle cx="15" cy="20" r="11" fill="#8fb0c1"/><path fill="none" stroke="#8fb0c1" stroke-width="6" stroke-linecap="round" d="M7 23c-3 7-2 13 3 16"/><ellipse cx="22" cy="19" rx="6" ry="8" fill="#e9a3a9"/><circle cx="11" cy="18" r="1.800" fill="#33201a"/><path fill="#f4523f" d="M24 15h12l3 13H22z"/><path fill="#ffd447" d="M22 26h17v3H22z"/>'],
+['灯笼','<path stroke="#33201a" stroke-width="2" d="M24 1v7"/><path fill="#ffd447" d="M16 7h16v4H16zM16 35h16v4H16z"/><ellipse cx="24" cy="23" rx="18" ry="13" fill="#e03131"/><path fill="none" stroke="#ff8787" stroke-width="2" d="M24 10v26M15 12c-5 7-5 15 0 22M33 12c5 7 5 15 0 22"/><path stroke="#ffb21f" stroke-width="2" d="M20 39v7M24 39v8M28 39v7"/>'],
+['冰淇淋','<path fill="#d9964a" d="M14 25h20L24 47z"/><path stroke="#a9642c" stroke-width="1.500" d="M17 31l10 9M31 31L21 40"/><circle cx="17" cy="20" r="8" fill="#ff9ebb"/><circle cx="31" cy="20" r="8" fill="#a5e6c8"/><circle cx="24" cy="12" r="9" fill="#fff6dd"/><circle cx="24" cy="4" r="3" fill="#e03131"/>'],
+['冬阴功','<path stroke="#dfe9ea" stroke-width="2" stroke-linecap="round" fill="none" d="M17 12c-3-4 3-5 0-10M27 12c-3-4 3-5 0-10"/><ellipse cx="24" cy="20" rx="21" ry="7" fill="#fff"/><path fill="#2f6fb0" d="M3 20h42c0 14-9 23-21 23S3 34 3 20z"/><ellipse cx="24" cy="20" rx="17.500" ry="5" fill="#f2632a"/><path fill="none" stroke="#ffb199" stroke-width="4" stroke-linecap="round" d="M16 20c1-4 8-4 9 0"/><circle cx="32" cy="20" r="2.500" fill="#2f9e44"/><path stroke="#fff" stroke-width="2" d="M7 29c10 5 24 5 34 0"/>']];
+$('art').innerHTML = ART.map((a, i) => `<symbol id="k${i + 1}" viewBox="0 0 48 48">${a[1]}</symbol>`).join('');
+const pic = k => `<svg viewBox="0 0 48 48" aria-hidden="true"><use href="#k${k}"/></svg>`;
+$('bulbs').innerHTML = [[-60,331],[-10,343],[40,342],[90,329],[140,312],[190,304],[240,306],[290,316],[340,326],[390,330],[440,335]].map(([x, y], i) => `<circle cx="${x}" cy="${y + 8}" r="7" fill="${['#ffd447', '#ff8a5c', '#fff0cc'][i % 3]}"/>`).join('');
+$('wares').innerHTML = [[1,50,514],[4,92,508],[9,134,512],[5,174,512]].map(([k, x, y]) => `<svg x="${x}" y="${y}" width="46" height="50" viewBox="0 0 48 48"><use href="#k${k}"/></svg>`).join('');
+
+// ---------- 存档与试玩数据 ----------
+const KEY = 'yeshi-v1';
+const blank = () => ({ next: 1, all: false, best: {}, daily: {}, coins: 100, ecpm: 20, log: { start: 0, win: 0, fail: 0, secs: 0, ads: {}, skip: 0, first: Date.now() } });
+let S = blank();
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+
+let toastT;
+function toast(t) { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toastT); toastT = setTimeout(() => $('toast').hidden = true, 1900); }
+let ac;
+function beep(...fs) {
+  try {
+    ac = ac || new AudioContext();
+    fs.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .07;
+      o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.09, t); g.gain.exponentialRampToValueAtTime(.001, t + .16);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .17);
+    });
+  } catch {}
+}
+
+// ---------- 弹窗 ----------
+function dialog(html, acts = {}) {
+  $('card').innerHTML = html;
+  $('dlg').hidden = false;
+  for (const [id, f] of Object.entries(acts)) $(id).onclick = f;
+  $('card').querySelector('button')?.focus({ preventScroll: true });
+}
+const close = () => { $('dlg').hidden = true; };
+
+// ---------- 模拟激励视频：正式版换成 wx.createRewardedVideoAd ----------
+const PLACES = { hint: '提示', stall: '加空摊', time: '加时', revive: '复活', double: '双倍金币' };
+function ad(place, reward, back) {
+  let n = 5;
+  const box = $('ad'), wasPaused = G && G.paused;
+  if (G) G.paused = true;
+  box.hidden = false;
+  box.innerHTML = `<div>${pic(10)}<h2>模拟广告</h2><p>正式版这里播放微信激励视频</p><div class="count big" id="adN">5</div><button class="btn g" id="adX">放弃奖励</button></div>`;
+  const end = ok => {
+    clearInterval(t); box.hidden = true;
+    if (G) G.paused = wasPaused;
+    if (ok) { S.log.ads[place] = (S.log.ads[place] || 0) + 1; save(); reward(); }
+    else { S.log.skip++; save(); back && back(); }
+  };
+  const t = setInterval(() => {
+    n--;
+    $('adN').textContent = n || '看完了';
+    if (!n) { clearInterval(t); $('adX').textContent = '领取奖励'; $('adX').className = 'btn'; $('adX').onclick = () => end(true); }
+  }, 1000);
+  $('adX').onclick = () => end(false);
+}
+function offer(place, title, text, cost, reward) {
+  G.paused = true;
+  const done = () => { close(); G.paused = false; reward(); };
+  dialog(`<h2>${title}</h2><p>${text}</p><div class="row"><button class="btn" id="oAd">看广告，免费拿</button><button class="btn y" id="oCoin" ${S.coins < cost ? 'disabled style="opacity:.5"' : ''}>花 ${cost} 金币（现有 ${S.coins}）</button><button id="oNo">不用了</button></div>`, {
+    oAd: () => { close(); ad(place, done, () => { G.paused = false; }); },
+    oCoin: () => { S.coins -= cost; save(); done(); },
+    oNo: () => { close(); G.paused = false; }
+  });
+}
+
+// ---------- 对局 ----------
+let G = null, sel = null;
+const spare = () => G.st.length > G.base;
+function begin(mode, n) {
+  const key = Core.dayKey(Date.now());
+  const L = mode === 'day' ? Core.daily(key) : Core.level(n);
+  G = { mode, n, key, st: L.st, base: L.st.length, total: Core.count(L.st), max: L.time, t: L.time, moves: 0, paused: false, over: false, revived: false };
+  S.log.start++; save();
+  close(); show('game');
+  if (mode === 'lv' && n === 1) toast('点一下货品，再点有空位的摊位');
+}
+function show(v) {
+  $('home').hidden = v !== 'home'; $('game').hidden = v !== 'game';
+  sel = null;
+  if (v === 'home') { G = null; $('goPlay').textContent = S.next > Core.LEVELS ? '再玩第 30 关' : S.next > 1 ? `继续第 ${S.next} 关` : '开始摆摊'; }
+  else draw();
+}
+function draw(fx = {}) {
+  $('name').textContent = G.mode === 'day' ? `每日一摊 ${G.key.slice(5).replace('-', '月')}日` : `第 ${G.n} 关`;
+  $('left').innerHTML = `还剩<br><b>${Core.count(G.st)} 件</b>`;
+  $('board').innerHTML = G.st.map((s, a) => {
+    const can = sel && sel.a !== a && s[0].includes(0);
+    return `<div class="stall${a >= G.base ? ' x' : ''}${can ? ' can' : ''}${fx.sold === a ? ' sold' : ''}${fx.hint && fx.hint[2] === a ? ' hint' : ''}" data-a="${a}">` +
+      (s[1] ? `<div class="back">${s[1].map(k => k ? pic(k) : '<i></i>').join('')}</div>` : '') +
+      `<div class="front">${s[0].map((k, i) => `<button class="slot${sel && sel.a === a && sel.i === i ? ' sel' : ''}${fx.drop && fx.drop[0] === a && fx.drop[1] === i ? ' drop' : ''}${fx.hint && fx.hint[0] === a && fx.hint[1] === i ? ' hot' : ''}" data-i="${i}" aria-label="第${a + 1}摊 ${k ? ART[k - 1][0] : '空位'}">${k ? pic(k) : ''}</button>`).join('')}</div>` +
+      (s.length > 2 ? `<span class="n">后面 ${s.length - 1} 层</span>` : '') + '</div>';
+  }).join('');
+  $('tStall').disabled = spare();
+  tick();
+}
+function tick() {
+  if (!G) return;
+  const t = Math.max(0, Math.ceil(G.t));
+  $('clock').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  $('clock').classList.toggle('low', t <= 10);
+  $('fill').style.transform = `scaleX(${Math.min(1, G.t / G.max)})`;
+}
+let last = performance.now();
+setInterval(() => {
+  const now = performance.now(), d = Math.min(1, (now - last) / 1000);
+  last = now;
+  if (!G || G.paused || G.over || document.hidden) return;
+  G.t -= d; S.log.secs += d; tick();
+  if (G.t <= 0) lose('time');
+}, 200);
+
+function put(a, i, b) {
+  const r = Core.move(G.st, a, i, b);
+  sel = null;
+  if (!r) { draw(); return; }
+  G.moves++;
+  beep(...(r.cleared ? [520, 660, 880] : [330]));
+  draw({ drop: [b, r.j], sold: r.cleared ? b : null });
+  if (!Core.count(G.st)) win();
+  else if (!Core.free(G.st)) lose('full');
+}
+function tap(a, i) {
+  const k = i == null ? 0 : G.st[a][0][i];
+  if (sel) {
+    if (sel.a === a) { sel = k && sel.i !== i ? { a, i } : null; draw(); }
+    else if (G.st[a][0].includes(0)) put(sel.a, sel.i, a);
+    else if (k) { sel = { a, i }; draw(); }
+  } else if (k) { sel = { a, i }; beep(240); draw(); }
+}
+// 点选与拖动两种操作都支持
+let drag = null;
+const at = e => { const el = document.elementFromPoint(e.clientX, e.clientY), s = el && el.closest('.stall'); return s ? { a: +s.dataset.a, i: el.closest('.slot') ? +el.closest('.slot').dataset.i : null } : null; };
+$('board').addEventListener('pointerdown', e => {
+  if (G.paused || G.over || drag) return;
+  const p = at(e);
+  if (p) { drag = { ...p, x: e.clientX, y: e.clientY, id: e.pointerId, k: p.i == null ? 0 : G.st[p.a][0][p.i] }; }
+});
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id || !drag.k) return;
+  if (!drag.g && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 9) {
+    sel = { a: drag.a, i: drag.i }; draw();
+    drag.g = document.createElement('div'); drag.g.id = 'ghost'; drag.g.innerHTML = pic(drag.k); document.body.append(drag.g);
+  }
+  if (drag.g) { drag.g.style.left = e.clientX + 'px'; drag.g.style.top = e.clientY + 'px'; }
+});
+addEventListener('pointerup', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  d.g && d.g.remove();
+  if (!G || G.over || G.paused) return;
+  if (d.g) { const p = at(e); if (p && p.a !== d.a && G.st[p.a][0].includes(0)) put(d.a, d.i, p.a); else { sel = null; draw(); } }
+  else tap(d.a, d.i);
+});
+addEventListener('pointercancel', () => { if (drag) { drag.g && drag.g.remove(); drag = null; sel = null; G && draw(); } });
+$('board').addEventListener('click', e => { // 键盘操作
+  if (e.detail || G.paused || G.over) return;
+  const el = e.target.closest('.slot'); if (!el) return;
+  const a = +el.closest('.stall').dataset.a, i = +el.dataset.i;
+  tap(a, i);
+  if (G) $('board').querySelector(`[data-a="${a}"] [data-i="${i}"]`)?.focus();
+});
+
+// ---------- 道具 ----------
+function hint() {
+  sel = null;
+  const p = Core.solve(G.st, 40, G.moves + 3);
+  if (!p) { S.coins += 30; save(); draw(); toast('这副牌面卡住了，试试加空摊（已补偿 30 金币）'); return; }
+  draw({ hint: p[0] });
+}
+function addStall() { G.st.push([[0, 0, 0]]); sel = null; draw(); toast('多了一个绿棚空摊'); }
+$('tHint').onclick = () => G.over || offer('hint', '提示一步', '告诉你下一步该挪哪件。', 30, hint);
+$('tStall').onclick = () => G.over || offer('stall', '加个空摊', '多出三个空位，每局限一次。', 80, addStall);
+$('tTime').onclick = () => G.over || offer('time', '加 30 秒', '马上多 30 秒收摊时间。', 50, () => { G.t += 30; tick(); });
+
+// ---------- 结算 ----------
+function win() {
+  G.over = true;
+  const used = Math.max(1, Math.round(G.max - G.t)), ratio = G.t / G.max, star = ratio > .4 ? 3 : ratio > .15 ? 2 : 1, gain = 10 + star * 10;
+  S.log.win++; S.coins += gain;
+  if (G.mode === 'lv') { S.best[G.n] = Math.max(S.best[G.n] || 0, star); S.next = Math.max(S.next, G.n + 1); }
+  else S.daily[G.key] = Math.min(S.daily[G.key] || 1e9, G.moves);
+  save();
+  const more = G.mode === 'lv' && G.n < Core.LEVELS;
+  setTimeout(() => {
+    beep(523, 659, 784, 1046);
+    dialog(`<h2>${['勉强收工', '收摊顺利', '全场卖光'][star - 1]}</h2><p>${G.moves} 步，用时 ${used} 秒，${star} 星</p><p class="coin big">+${gain} 金币</p><div class="row"><button class="btn" id="wDouble">看广告，金币翻倍</button><button class="btn y" id="wNext">${more ? '下一关' : '回首页'}</button><button id="wShare">复制战绩发给朋友</button></div>`, {
+      wDouble: () => ad('double', () => { S.coins += gain; save(); $('wDouble').disabled = true; $('wDouble').style.opacity = .5; $('wDouble').textContent = `已翻倍，现有 ${S.coins} 金币`; }),
+      wNext: () => more ? begin('lv', G.n + 1) : (close(), show('home')),
+      wShare: () => copy(`【夜市收摊】${G.mode === 'day' ? G.key + ' 每日一摊' : '第 ' + G.n + ' 关'}，我 ${G.moves} 步、${used} 秒收工。你能更快吗？`)
+    });
+  }, 550);
+}
+function lose(why) {
+  if (G.over) return;
+  G.over = true; sel = null; draw();
+  const n = Core.count(G.st), can = !G.revived && !(why === 'full' && spare());
+  const fail = () => { if (!G.counted) { G.counted = true; S.log.fail++; save(); } };
+  setTimeout(() => {
+    beep(300, 220);
+    const pct = Math.round((1 - n / G.total) * 100);
+    dialog(`<h2>${why === 'time' ? '夜市打烊了' : '摊位全摆满了'}</h2><p>已卖掉 ${pct}%，只差 ${n} 件。</p><div class="row">${can ? `<button class="btn" id="fRev">看广告复活，${why === 'time' ? '加 30 秒' : '加一个空摊'}</button>` : ''}<button class="btn y" id="fAgain">重来一局</button><button id="fShare">复制求助，让朋友试试</button><button id="fHome">回首页</button></div>`, {
+      ...(can ? { fRev: () => ad('revive', () => { close(); G.revived = true; G.over = false; G.paused = false; if (why === 'time') { G.t = 30; draw(); } else addStall(); }) } : {}),
+      fAgain: () => { fail(); begin(G.mode, G.n); },
+      fHome: () => { fail(); close(); show('home'); },
+      fShare: () => copy(`【夜市收摊】${G.mode === 'day' ? G.key + ' 每日一摊' : '第 ' + G.n + ' 关'}，我就差 ${n} 件没卖完，谁来帮我收摊？`)
+    });
+  }, 450);
+}
+async function copy(t) { try { await navigator.clipboard.writeText(t); toast('已复制，去微信粘贴吧'); } catch { toast('复制失败，请截图分享'); } }
+
+// ---------- 首页各面板 ----------
+$('quit').onclick = () => {
+  if (G.over) return;
+  G.paused = true;
+  dialog('<h2>歇一会儿</h2><p>计时已暂停。</p><div class="row"><button class="btn" id="pGo">继续</button><button class="btn y" id="pRe">重来一局</button><button id="pHome">回首页</button></div>', {
+    pGo: () => { close(); G.paused = false; }, pRe: () => begin(G.mode, G.n), pHome: () => { close(); show('home'); }
+  });
+};
+$('goPlay').onclick = () => begin('lv', Math.min(S.next, Core.LEVELS));
+$('goDaily').onclick = () => begin('day');
+$('goHow').onclick = () => dialog('<h2>怎么玩</h2><p>把货品挪到有空位的摊位，点选或拖动都行。</p><p>同一摊凑齐三个一样的就卖出，前排空了，后排会顶上来。</p><p>时间到之前卖光所有货品就过关。空位全占满会失败，留一两个空位周转。</p><div class="row"><button class="btn" id="hOk">知道了</button></div>', { hOk: close });
+$('goLevels').onclick = () => {
+  dialog(`<h2>选关</h2><div class="grid">${[...Array(Core.LEVELS)].map((_, i) => { const n = i + 1, b = S.best[n]; return `<button data-n="${n}" class="${b ? 'ok' : ''}" ${n <= S.next || S.all ? '' : 'disabled'}>${n}<small>${b ? b + ' 星' : ''}</small></button>`; }).join('')}</div><div class="row two"><button class="btn g" id="lAll">解锁全部</button><button class="btn y" id="lNo">返回</button></div><p class="note">"解锁全部"只为方便测试，正式版会去掉。</p>`, {
+    lNo: close, lAll: () => { S.all = true; save(); $('goLevels').onclick(); }
+  });
+  $('card').querySelectorAll('[data-n]').forEach(b => b.onclick = () => begin('lv', +b.dataset.n));
+};
+function data() {
+  const l = S.log, ads = Object.values(l.ads).reduce((x, y) => x + y, 0), ended = l.win + l.fail;
+  return { l, ads, rate: ended ? Math.round(l.win / ended * 100) + '%' : '暂无', avg: l.start ? Math.round(l.secs / l.start) + ' 秒' : '暂无', per: l.start ? (ads / l.start).toFixed(2) : '0' };
+}
+$('goData').onclick = () => {
+  const d = data();
+  const money = () => (d.ads * S.ecpm / 1000).toFixed(3);
+  dialog(`<h2>试玩数据</h2><p class="note" style="margin:0">只记录这台设备上的数据。</p><dl><dt>开局数</dt><dd>${d.l.start}</dd><dt>通关率</dt><dd>${d.rate}</dd><dt>平均每局时长</dt><dd>${d.avg}</dd><dt>看完广告</dt><dd>${d.ads} 次</dd><dt>中途放弃广告</dt><dd>${d.l.skip} 次</dd><dt>平均每局广告</dt><dd>${d.per} 次</dd>${Object.entries(PLACES).map(([k, v]) => `<dt>　${v}</dt><dd>${d.l.ads[k] || 0} 次</dd>`).join('')}</dl><label>每千次展示收入（元） <input id="ecpm" type="number" inputmode="decimal" min="0" max="500" value="${S.ecpm}"></label><p>推算广告流水：<b id="money">${money()}</b> 元</p><p class="note">单价是假设值，平台分成前。</p><div class="row"><button class="btn" id="dCopy">复制数据发给开发者</button><button class="btn y" id="dNo">返回</button><button id="dClear">清空本机数据</button></div>`, {
+    dNo: close,
+    dCopy: () => copy(`夜市收摊试玩：开局${d.l.start}，通关率${d.rate}，每局${d.avg}，看完广告${d.ads}次（${Object.entries(PLACES).map(([k, v]) => v + (d.l.ads[k] || 0)).join('、')}），放弃${d.l.skip}次，进度第${S.next}关`),
+    dClear: e => { if (e.target.dataset.ok) { S = blank(); save(); close(); show('home'); toast('已清空'); } else { e.target.dataset.ok = 1; e.target.textContent = '再点一次确认清空'; } }
+  });
+  $('ecpm').oninput = e => { S.ecpm = Math.max(0, Math.min(500, +e.target.value || 0)); save(); $('money').textContent = money(); };
+};
+
+// 页面更新时保留当前对局
+const boot = d => { if (d && d.G && !d.G.over) { G = d.G; show('game'); G.paused = false; } else show('home'); };
+const hot = window.claude?.hot;
+hot?.snapshot(() => ({ G }));
+show('home');
+hot?.ready ? hot.ready(boot) : hot?.data && boot(hot.data);
+}
+</script>
+</body>
+</html>
